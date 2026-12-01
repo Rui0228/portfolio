@@ -913,3 +913,178 @@ ul {
         font-size: clamp(2rem, 8vw, 2.8rem);
     }
 }
+
+/* ===== PDF 预览 / 导出专用浅色版（通过 body.pdf-preview 触发） ===== */
+body.pdf-preview {
+    --color-bg: #ffffff;
+    --color-bg-secondary: #f5f5f7;
+    --color-surface: rgba(0, 0, 0, 0.03);
+    --color-surface-hover: rgba(0, 0, 0, 0.05);
+    --color-border: rgba(0, 0, 0, 0.10);
+    --color-border-hover: rgba(0, 0, 0, 0.18);
+    --color-text: #1a1a20;
+    --color-text-secondary: #55555e;
+    --color-text-muted: #8a8a95;
+    --glass-bg: #ffffff;
+    --glass-border: rgba(0, 0, 0, 0.08);
+    --glass-shadow: none;
+    /* 用本地清晰字体替代远程 Google Fonts（Noto Sans SC 在国内加载不稳会 fallback 成宋体） */
+    --font-heading: 'Microsoft YaHei', '微软雅黑', 'Inter', sans-serif;
+    --font-body: 'Microsoft YaHei', '微软雅黑', 'PingFang SC', 'Noto Sans SC', sans-serif;
+}
+
+/* 禁用过渡与动画，确保样式立即生效 */
+body.pdf-preview,
+body.pdf-preview *,
+body.pdf-preview *::before,
+body.pdf-preview *::after {
+    transition: none !important;
+    animation: none !important;
+}
+
+/* 去掉暗色背景光晕与装饰球 */
+body.pdf-preview::before,
+body.pdf-preview .gradient-orb,
+body.pdf-preview .hero-bg {
+    display: none !important;
+}
+
+/* 隐藏导航、页脚、交互按钮等 */
+body.pdf-preview .navbar,
+body.pdf-preview .footer,
+body.pdf-preview .mobile-menu-btn,
+body.pdf-preview .project-overlay,
+body.pdf-preview .project-back,
+body.pdf-preview .hero-actions {
+    display: none !important;
+}
+
+/* 玻璃卡片转白底实底，去掉毛玻璃 */
+body.pdf-preview .glass,
+body.pdf-preview .glass-card {
+    background: #ffffff !important;
+    backdrop-filter: none !important;
+    -webkit-backdrop-filter: none !important;
+    border: 1px solid rgba(0, 0, 0, 0.08) !important;
+    box-shadow: none !important;
+    transform: none !important;
+}
+
+/* 渐变文字改为纯色，避免文字透明 */
+body.pdf-preview .gradient-text {
+    background: none !important;
+    -webkit-background-clip: initial !important;
+    background-clip: initial !important;
+    -webkit-text-fill-color: #6366f1 !important;
+}
+
+/* 紧凑 hero */
+body.pdf-preview .hero {
+    min-height: auto !important;
+    padding: 40px 24px 48px !important;
+}
+
+/* 项目详情页去掉为固定导航预留的顶部/底部空间 */
+body.pdf-preview .project-page {
+    padding-top: 40px !important;
+    padding-bottom: 0 !important;
+}
+
+/* 16:9 宽屏下，图片容器占满可用宽度 */
+body.pdf-preview .project-gallery {
+    max-width: 100% !important;
+}
+
+/* 限制单图高度，避免图片超出一页被截断 */
+body.pdf-preview .project-gallery img {
+    max-height: 150mm !important;
+    width: auto !important;
+    margin-left: auto !important;
+    margin-right: auto !important;
+}
+
+/* project-1（光律）图片：每张铺满一整页 16:9 */
+body.pdf-preview .project-page[data-project="1"] .project-gallery {
+    max-width: none !important;
+    margin: 0 -24px !important;
+    gap: 0 !important;
+}
+body.pdf-preview .project-page[data-project="1"] .project-gallery img {
+    width: 100% !important;
+    height: 160mm !important;
+    max-height: none !important;
+    object-fit: cover !important;
+    margin: 0 !important;
+    border: none !important;
+    border-radius: 0 !important;
+    display: block !important;
+}
+body.pdf-preview .project-page[data-project="1"] .project-gallery img + img {
+    break-before: page;
+    page-break-before: always;
+}
+
+/* project-2（智行）图片：内容完整适配整页（contain，不裁剪不变形） */
+body.pdf-preview .project-page[data-project="2"] .project-gallery {
+    max-width: none !important;
+    margin: 0 -24px !important;
+    gap: 0 !important;
+}
+body.pdf-preview .project-page[data-project="2"] .project-gallery img {
+    width: 100% !important;
+    height: 160mm !important;
+    max-height: none !important;
+    object-fit: contain !important;
+    margin: 0 !important;
+    border: none !important;
+    border-radius: 0 !important;
+    display: block !important;
+}
+body.pdf-preview .project-page[data-project="2"] .project-gallery img + img {
+    break-before: page;
+    page-break-before: always;
+}
+
+/* 图片/视频边框从白改浅灰 */
+body.pdf-preview .project-gallery img,
+body.pdf-preview .project-gallery video,
+body.pdf-preview .gallery-row-3 img {
+    border-color: rgba(0, 0, 0, 0.10) !important;
+}
+
+/* 视频不可播放，隐藏视频与其说明 */
+body.pdf-preview video {
+    display: none !important;
+}
+body.pdf-preview .project-gallery video + p {
+    display: none !important;
+}
+
+/* 标签文字加深，提升白底可读性 */
+body.pdf-preview .tag {
+    color: #4f46e5 !important;
+    border-color: rgba(99, 102, 241, 0.25) !important;
+}
+
+/* 修复 about 区技能卡片的异常间距 */
+body.pdf-preview .about-skills {
+    margin-top: 0 !important;
+}
+
+/* 每个项目从新的一页开始（预览页中连续的多个 project-page） */
+body.pdf-preview .project-page + .project-page {
+    break-before: page;
+    page-break-before: always;
+}
+
+/* 分页：避免卡片/图片被截断 */
+body.pdf-preview .project-card,
+body.pdf-preview .glass-card,
+body.pdf-preview .contact-card,
+body.pdf-preview .highlight,
+body.pdf-preview .project-hero,
+body.pdf-preview .project-gallery img,
+body.pdf-preview .gallery-row-3 img {
+    break-inside: avoid;
+    page-break-inside: avoid;
+}
